@@ -1,0 +1,75 @@
+### 1. Démonstration : récupérer un candidat via Feign (CANDIDAT)
+GET http://localhost:8085/mic3/candidature/candidat/1
+
+### 2. Scénario 1 : Postuler avec un candidat et un job existants (201 Created)
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 1,
+  "jobId": 1,
+  "motivation": "Passionné par Java et l'architecture microservices Spring Cloud."
+}
+
+### 3. Scénario 2 : Postuler une 2e fois au même job (409 Conflict)
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 1,
+  "jobId": 1,
+  "motivation": "Deuxième tentative sur la même offre."
+}
+
+### 4. Scénario 3 : Fermer le job sur le microservice JOB puis postuler (409 Conflict)
+PATCH http://localhost:8082/api/jobs/2/availability?available=false
+
+###
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 1,
+  "jobId": 2,
+  "motivation": "Candidature sur un job fermé."
+}
+
+### 5. Scénario 4 : Postuler avec un candidateId inexistant (404 Not Found)
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 999,
+  "jobId": 1,
+  "motivation": "Candidat inexistant."
+}
+
+### 6. Règle 5 : Date dans le futur (400 Bad Request)
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 1,
+  "jobId": 3,
+  "motivation": "Date future.",
+  "applicationDate": "2099-12-31"
+}
+
+### 7. Lister toutes les candidatures (filtres optionnels)
+GET http://localhost:8085/mic3/candidature/applications
+###
+GET http://localhost:8085/mic3/candidature/applications?candidateId=1&jobId=1
+
+### 8. Récupérer une candidature enrichie (2 appels Feign)
+GET http://localhost:8085/mic3/candidature/applications/1
+
+### 9. Modifier une candidature
+PUT http://localhost:8085/mic3/candidature/applications/1
+Content-Type: application/json
+
+{
+  "motivation": "Motivation mise à jour après entretien téléphonique."
+}
+
+### 10. Supprimer une candidature
+DELETE http://localhost:8085/mic3/candidature/applications/1

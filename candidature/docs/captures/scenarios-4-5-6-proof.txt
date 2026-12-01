@@ -1,0 +1,39 @@
+﻿=== SCENARIO 4: POST candidateId=999 (inexistant) ===
+Status: 404
+Body:
+{"timestamp":"2026-12-02T00:11:07.5734246","status":404,"error":"Not Found","message":"Ressource introuvable sur le service distant : CandidatClient#findById(Long)","path":"/mic3/candidature/applications"}
+
+=== SCENARIO 5: CANDIDAT arrete et retire d'Eureka ===
+Status: 503
+Body:
+{"timestamp":"2026-12-02T00:11:42.7656358","status":503,"error":"Service Unavailable","message":"No fallback available.","path":"/mic3/candidature/applications"}
+
+=== SCENARIO 6: Logs Feign dans la console de canditature ===
+2026-12-02T00:11:06.409+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] ---> GET http://CANDIDAT/mic1/candidates/1 HTTP/1.1
+2026-12-02T00:11:06.534+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] <--- HTTP/1.1 200 (124ms)
+2026-12-02T00:11:06.580+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] ---> GET http://CANDIDAT/mic1/candidates/1 HTTP/1.1
+2026-12-02T00:11:06.587+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] <--- HTTP/1.1 200 (6ms)
+2026-12-02T00:11:06.662+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] ---> GET http://CANDIDAT/mic1/candidates/1 HTTP/1.1
+2026-12-02T00:11:06.670+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] <--- HTTP/1.1 200 (6ms)
+2026-12-02T00:11:06.673+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.canditature.feignClient.JobClient      : [JobClient#findById] ---> GET http://JOB/api/jobs/1 HTTP/1.1
+2026-12-02T00:11:06.995+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.canditature.feignClient.JobClient      : [JobClient#findById] <--- HTTP/1.1 200 (322ms)
+2026-12-02T00:11:07.363+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] ---> GET http://CANDIDAT/mic1/candidates/1 HTTP/1.1
+2026-12-02T00:11:07.371+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] <--- HTTP/1.1 200 (7ms)
+2026-12-02T00:11:07.374+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.canditature.feignClient.JobClient      : [JobClient#findById] ---> GET http://JOB/api/jobs/1 HTTP/1.1
+2026-12-02T00:11:07.388+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.canditature.feignClient.JobClient      : [JobClient#findById] <--- HTTP/1.1 200 (13ms)
+2026-12-02T00:11:07.524+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] ---> GET http://CANDIDAT/mic1/candidates/1 HTTP/1.1
+2026-12-02T00:11:07.531+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] <--- HTTP/1.1 200 (5ms)
+2026-12-02T00:11:07.533+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.canditature.feignClient.JobClient      : [JobClient#findById] ---> GET http://JOB/api/jobs/2 HTTP/1.1
+2026-12-02T00:11:07.544+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.canditature.feignClient.JobClient      : [JobClient#findById] <--- HTTP/1.1 200 (10ms)
+2026-12-02T00:11:07.553+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] ---> GET http://CANDIDAT/mic1/candidates/999 HTTP/1.1
+2026-12-02T00:11:07.569+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] <--- HTTP/1.1 404 (16ms)
+2026-12-02T00:11:07.590+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] ---> GET http://CANDIDAT/mic1/candidates/1 HTTP/1.1
+2026-12-02T00:11:07.596+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] <--- HTTP/1.1 200 (5ms)
+2026-12-02T00:11:07.597+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.canditature.feignClient.JobClient      : [JobClient#findById] ---> GET http://JOB/api/jobs/1 HTTP/1.1
+2026-12-02T00:11:07.606+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.canditature.feignClient.JobClient      : [JobClient#findById] <--- HTTP/1.1 200 (8ms)
+2026-12-02T00:11:07.623+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] ---> GET http://CANDIDAT/mic1/candidates/1 HTTP/1.1
+2026-12-02T00:11:07.630+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] <--- HTTP/1.1 200 (5ms)
+2026-12-02T00:11:07.632+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.canditature.feignClient.JobClient      : [JobClient#findById] ---> GET http://JOB/api/jobs/1 HTTP/1.1
+2026-12-02T00:11:07.640+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.canditature.feignClient.JobClient      : [JobClient#findById] <--- HTTP/1.1 200 (7ms)
+2026-12-02T00:11:42.760+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] ---> GET http://CANDIDAT/mic1/candidates/1 HTTP/1.1
+2026-12-02T00:11:42.763+01:00 DEBUG 34232 --- [canditature] [pool-2-thread-1] e.c.feignClient.CandidatClient           : [CandidatClient#findById] <--- HTTP/1.1 503 (2ms)

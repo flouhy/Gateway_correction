@@ -1,0 +1,115 @@
+﻿<applications>
+  <versions__delta>1</versions__delta>
+  <apps__hashcode>UP_3_</apps__hashcode>
+  <application>
+    <name>CANDITATURE</name>
+    <instance>
+      <instanceId>Realftouhy:canditature:8085</instanceId>
+      <hostName>192.168.33.1</hostName>
+      <app>CANDITATURE</app>
+      <ipAddr>192.168.33.1</ipAddr>
+      <status>UP</status>
+      <overriddenstatus>UNKNOWN</overriddenstatus>
+      <port enabled="true">8085</port>
+      <securePort enabled="false">443</securePort>
+      <countryId>1</countryId>
+      <dataCenterInfo class="com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo">
+        <name>MyOwn</name>
+      </dataCenterInfo>
+      <leaseInfo>
+        <renewalIntervalInSecs>30</renewalIntervalInSecs>
+        <durationInSecs>90</durationInSecs>
+        <registrationTimestamp>1796166643177</registrationTimestamp>
+        <lastRenewalTimestamp>1796166643177</lastRenewalTimestamp>
+        <evictionTimestamp>0</evictionTimestamp>
+        <serviceUpTimestamp>1796166642663</serviceUpTimestamp>
+      </leaseInfo>
+      <metadata>
+        <management.port>8085</management.port>
+      </metadata>
+      <homePageUrl>http://192.168.33.1:8085/</homePageUrl>
+      <statusPageUrl>http://192.168.33.1:8085/actuator/info</statusPageUrl>
+      <healthCheckUrl>http://192.168.33.1:8085/actuator/health</healthCheckUrl>
+      <vipAddress>canditature</vipAddress>
+      <secureVipAddress>canditature</secureVipAddress>
+      <isCoordinatingDiscoveryServer>false</isCoordinatingDiscoveryServer>
+      <lastUpdatedTimestamp>1796166643177</lastUpdatedTimestamp>
+      <lastDirtyTimestamp>1796166642596</lastDirtyTimestamp>
+      <actionType>ADDED</actionType>
+    </instance>
+  </application>
+  <application>
+    <name>CANDIDAT</name>
+    <instance>
+      <instanceId>Realftouhy:candidat:8081</instanceId>
+      <hostName>192.168.33.1</hostName>
+      <app>CANDIDAT</app>
+      <ipAddr>192.168.33.1</ipAddr>
+      <status>UP</status>
+      <overriddenstatus>UNKNOWN</overriddenstatus>
+      <port enabled="true">8081</port>
+      <securePort enabled="false">443</securePort>
+      <countryId>1</countryId>
+      <dataCenterInfo class="com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo">
+        <name>MyOwn</name>
+      </dataCenterInfo>
+      <leaseInfo>
+        <renewalIntervalInSecs>30</renewalIntervalInSecs>
+        <durationInSecs>90</durationInSecs>
+        <registrationTimestamp>1796166608923</registrationTimestamp>
+        <lastRenewalTimestamp>1796166728458</lastRenewalTimestamp>
+        <evictionTimestamp>0</evictionTimestamp>
+        <serviceUpTimestamp>1796166608231</serviceUpTimestamp>
+      </leaseInfo>
+      <metadata>
+        <management.port>8081</management.port>
+      </metadata>
+      <homePageUrl>http://192.168.33.1:8081/</homePageUrl>
+      <statusPageUrl>http://192.168.33.1:8081/actuator/info</statusPageUrl>
+      <healthCheckUrl>http://192.168.33.1:8081/actuator/health</healthCheckUrl>
+      <vipAddress>candidat</vipAddress>
+      <secureVipAddress>candidat</secureVipAddress>
+      <isCoordinatingDiscoveryServer>false</isCoordinatingDiscoveryServer>
+      <lastUpdatedTimestamp>1796166608923</lastUpdatedTimestamp>
+      <lastDirtyTimestamp>1796166607940</lastDirtyTimestamp>
+      <actionType>ADDED</actionType>
+    </instance>
+  </application>
+  <application>
+    <name>JOB</name>
+    <instance>
+      <instanceId>Realftouhy:job:8082</instanceId>
+      <hostName>192.168.33.1</hostName>
+      <app>JOB</app>
+      <ipAddr>192.168.33.1</ipAddr>
+      <status>UP</status>
+      <overriddenstatus>UNKNOWN</overriddenstatus>
+      <port enabled="true">8082</port>
+      <securePort enabled="false">443</securePort>
+      <countryId>1</countryId>
+      <dataCenterInfo class="com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo">
+        <name>MyOwn</name>
+      </dataCenterInfo>
+      <leaseInfo>
+        <renewalIntervalInSecs>30</renewalIntervalInSecs>
+        <durationInSecs>90</durationInSecs>
+        <registrationTimestamp>1796166608924</registrationTimestamp>
+        <lastRenewalTimestamp>1796166728459</lastRenewalTimestamp>
+        <evictionTimestamp>0</evictionTimestamp>
+        <serviceUpTimestamp>1796166608382</serviceUpTimestamp>
+      </leaseInfo>
+      <metadata>
+        <management.port>8082</management.port>
+      </metadata>
+      <homePageUrl>http://192.168.33.1:8082/</homePageUrl>
+      <statusPageUrl>http://192.168.33.1:8082/actuator/info</statusPageUrl>
+      <healthCheckUrl>http://192.168.33.1:8082/actuator/health</healthCheckUrl>
+      <vipAddress>job</vipAddress>
+      <secureVipAddress>job</secureVipAddress>
+      <isCoordinatingDiscoveryServer>false</isCoordinatingDiscoveryServer>
+      <lastUpdatedTimestamp>1796166608924</lastUpdatedTimestamp>
+      <lastDirtyTimestamp>1796166608309</lastDirtyTimestamp>
+      <actionType>ADDED</actionType>
+    </instance>
+  </application>
+</applications>

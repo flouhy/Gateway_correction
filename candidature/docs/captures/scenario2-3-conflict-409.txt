@@ -1,0 +1,9 @@
+﻿=== SCENARIO 2: POST duplicate (candidateId=1, jobId=1) ===
+Status: 409
+Body:
+{"timestamp":"2026-12-02T00:11:07.4006295","status":409,"error":"Conflict","message":"Le candidat 1 a déjà postulé à l'offre 1","path":"/mic3/candidature/applications"}
+
+=== SCENARIO 3: PATCH job 2 available=false (Status 200) then POST ===
+Status: 409
+Body:
+{"timestamp":"2026-12-02T00:11:07.5466655","status":409,"error":"Conflict","message":"L'offre d'emploi 2 n'est plus disponible","path":"/mic3/candidature/applications"}

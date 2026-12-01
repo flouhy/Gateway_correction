@@ -1,0 +1,16 @@
+﻿=== DEMO: GET http://localhost:8085/mic3/candidature/candidat/1 ===
+Status: 200
+Body:
+{"id":1,"firstname":"Badia","lastname":"Abouhdid","email":"badia@example.com","address":{"id":1,"street":"Avenue Habib Bourguiba","houseNumber":"12B","zipCode":"1001","candidateId":1}}
+
+=== SCENARIO 1: POST http://localhost:8085/mic3/candidature/applications ===
+Request:
+{"candidateId":1,"jobId":1,"motivation":"Passionne par Java et Spring Cloud"}
+Status: 201
+Body:
+{"id":1,"candidateId":1,"jobId":1,"motivation":"Passionne par Java et Spring Cloud","applicationDate":"2026-12-02","candidate":{"id":1,"firstname":"Badia","lastname":"Abouhdid","email":"badia@example.com","address":{"id":1,"street":"Avenue Habib Bourguiba","houseNumber":"12B","zipCode":"1001","candidateId":1}},"job":{"id":1,"name":"Java Spring Boot Developer","description":"Build microservices with Spring Boot and Spring Cloud","available":true,"date":"2026-09-01"}}
+
+=== ENRICHED GET: GET http://localhost:8085/mic3/candidature/applications/1 ===
+Status: 200
+Body:
+{"id":1,"candidateId":1,"jobId":1,"motivation":"Passionne par Java et Spring Cloud","applicationDate":"2026-12-02","candidate":{"id":1,"firstname":"Badia","lastname":"Abouhdid","email":"badia@example.com","address":{"id":1,"street":"Avenue Habib Bourguiba","houseNumber":"12B","zipCode":"1001","candidateId":1}},"job":{"id":1,"name":"Java Spring Boot Developer","description":"Build microservices with Spring Boot and Spring Cloud","available":true,"date":"2026-09-01"}}
